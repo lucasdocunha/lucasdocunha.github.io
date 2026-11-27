@@ -16,7 +16,32 @@ export function Reveal({ children, delay = 0, className = '', y = 24 }: { childr
   );
 }
 
-const GLYPHS = '!<>-_\\/[]{}—=+*^?#01ΣλΔ∇';
+/** Título que revela palavra a palavra ao entrar na viewport. */
+export function WordReveal({ text, className = '' }: { text: string; className?: string }) {
+  const reduced = useReducedMotion();
+  return (
+    <span className={className} aria-label={text}>
+      {text.split(' ').map((w, i) => (
+        <span key={i}>
+          {i > 0 && ' '}
+          <span aria-hidden className="inline-block overflow-hidden align-top pb-1">
+          <motion.span
+            className="inline-block"
+            initial={reduced ? false : { y: '110%' }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.8, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {w}
+          </motion.span>
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+const GLYPHS ='!<>-_\\/[]{}—=+*^?#01ΣλΔ∇';
 
 /** Texto que "decodifica" a partir de caracteres aleatórios. */
 export function Scramble({ text, delay = 0, speed = 28, className = '' }: { text: string; delay?: number; speed?: number; className?: string }) {

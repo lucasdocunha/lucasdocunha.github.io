@@ -10,8 +10,13 @@ interface Node { layer: number; bx: number; by: number; x: number; y: number; ph
 interface Pulse { from: number; to: number; t: number; speed: number; hue: number }
 
 const LAYERS = [4, 7, 9, 9, 6, 3];
+// Tons da paleta, mais escuros para ler sobre fundo claro
+const ACCENT = [10, 138, 104];
+const SUN = [201, 138, 0];
+const AZURE = [42, 111, 208];
 
-export default function NeuralCanvas({ className = '' }: { className?: string }) {
+/** `page`: espalha a rede pela largura toda (fundo da página) em vez de só à direita (hero). */
+export default function NeuralCanvas({ className = '', page = false }: { className?: string; page?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -37,9 +42,9 @@ export default function NeuralCanvas({ className = '' }: { className?: string })
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const wide = W > 900;
-      const x0 = wide ? W * 0.48 : W * 0.08;
-      const x1 = wide ? W * 0.96 : W * 0.92;
-      const yPad = H * 0.14;
+      const x0 = page ? W * 0.03 : wide ? W * 0.48 : W * 0.08;
+      const x1 = page ? W * 0.97 : wide ? W * 0.96 : W * 0.92;
+      const yPad = H * (page ? 0.12 : 0.14);
       nodes = []; byLayer = [];
       LAYERS.forEach((n, li) => {
         const ids: number[] = [];
@@ -79,11 +84,12 @@ export default function NeuralCanvas({ className = '' }: { className?: string })
       }
     };
 
-    const color = (h: number, a: number) =>
-      // mistura brasa (255,107,61) → âmbar (255,193,94) → lilás (169,149,255)
-      h < 0.6
-        ? `rgba(255,${Math.round(107 + (193 - 107) * (h / 0.6))},${Math.round(61 + (94 - 61) * (h / 0.6))},${a})`
-        : `rgba(${Math.round(255 - (255 - 169) * ((h - 0.6) / 0.4))},${Math.round(193 - (193 - 149) * ((h - 0.6) / 0.4))},${Math.round(94 + (255 - 94) * ((h - 0.6) / 0.4))},${a})`;
+    // mistura verde-água (accent) → amarelo (sol) → azul céu (azure)
+    const mix = (from: number[], to: number[], t: number) => from.map((v, i) => Math.round(v + (to[i] - v) * t));
+    const color = (h: number, a: number) => {
+      const [r, g, b] = h < 0.6 ? mix(ACCENT, SUN, h / 0.6) : mix(SUN, AZURE, (h - 0.6) / 0.4);
+      return `rgba(${r},${g},${b},${a})`;
+    };
 
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -103,13 +109,13 @@ export default function NeuralCanvas({ className = '' }: { className?: string })
       }
 
       // conexões
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.2;
       for (let li = 0; li < byLayer.length - 1; li++) {
         for (const a of byLayer[li]) {
           for (const b of byLayer[li + 1]) {
             const na = nodes[a], nb = nodes[b];
             const heat = (na.fire + nb.fire) * 0.5;
-            ctx.strokeStyle = heat > 0.05 ? `rgba(255,138,92,${0.04 + heat * 0.25})` : 'rgba(180,180,210,0.045)';
+            ctx.strokeStyle = heat > 0.05 ? `rgba(10,138,104,${0.15 + heat * 0.6})` : 'rgba(40,70,70,0.22)';
             ctx.beginPath();
             ctx.moveTo(na.x, na.y);
             ctx.lineTo(nb.x, nb.y);
@@ -137,14 +143,14 @@ export default function NeuralCanvas({ className = '' }: { className?: string })
         g.addColorStop(0, color(p.hue, 0));
         g.addColorStop(1, color(p.hue, 0.9));
         ctx.strokeStyle = g;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2.4;
         ctx.beginPath();
         ctx.moveTo(tx, ty);
         ctx.lineTo(x, y);
         ctx.stroke();
         ctx.fillStyle = color(p.hue, 1);
         ctx.beginPath();
-        ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+        ctx.arc(x, y, 2.6, 0, Math.PI * 2);
         ctx.fill();
         alive.push(p);
       }
@@ -152,17 +158,17 @@ export default function NeuralCanvas({ className = '' }: { className?: string })
 
       // neurônios
       for (const n of nodes) {
-        const r = 2.6 + n.fire * 2.4;
+        const r = 3.6 + n.fire * 2.8;
         if (n.fire > 0.05) {
           const glow = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 22 * n.fire + 4);
-          glow.addColorStop(0, `rgba(255,138,92,${0.45 * n.fire})`);
-          glow.addColorStop(1, 'rgba(255,138,92,0)');
+          glow.addColorStop(0, `rgba(10,138,104,${0.45 * n.fire})`);
+          glow.addColorStop(1, 'rgba(10,138,104,0)');
           ctx.fillStyle = glow;
           ctx.beginPath();
           ctx.arc(n.x, n.y, 22 * n.fire + 4, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = n.fire > 0.1 ? `rgba(255,${Math.round(210 - 80 * n.fire)},${Math.round(190 - 120 * n.fire)},1)` : 'rgba(150,150,180,0.55)';
+        ctx.fillStyle = n.fire > 0.1 ? `rgba(${Math.round(60 - 50 * n.fire)},${Math.round(150 - 12 * n.fire)},${Math.round(120 + 20 * n.fire)},1)` : 'rgba(40,70,70,0.7)';
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
         ctx.fill();

@@ -1,5 +1,26 @@
 [
   {
+    "id": "proj-synth",
+    "title": "Synthetic Brazilian Fiscal Document Generator",
+    "description": "Generator of synthetic Brazilian fiscal documents (DANFE, DACTE, DAMDFE, DANFSe and legacy NFS-e) for OCR and Document AI research. Each sample ships the source XML, the PDF, clean and degraded images (stamps, signatures, POS receipts, skew, scanner noise) and annotations with text bounding boxes, fields and special objects, split into train/val/test.",
+    "category": "Research",
+    "tags": [
+      "OCR",
+      "Document AI",
+      "Synthetic data"
+    ],
+    "technologies": [
+      "Python",
+      "Jinja",
+      "fpdf2",
+      "Playwright",
+      "OCR",
+      "Document AI"
+    ],
+    "github": "https://github.com/lucasdocunha/Generate-Synthetic-Brazil-Documents",
+    "featured": true
+  },
+  {
     "id": "proj-1",
     "title": "Visual SKU Recognition & Segmentation System",
     "description": "Computer Vision platform for automated product (SKU) detection, bounding-box segmentation, and fine-grained classification from mobile camera captures in retail environments. Leveraged Metric Learning and state-of-the-art YOLO backbones to streamline auditing and pricing workflows, boosting operational efficiency by 40%.",

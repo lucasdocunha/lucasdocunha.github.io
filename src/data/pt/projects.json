@@ -1,5 +1,26 @@
 [
   {
+    "id": "proj-synth",
+    "title": "Geração de Documentos Fiscais Brasileiros Sintéticos",
+    "description": "Gerador de documentos fiscais brasileiros sintéticos (DANFE, DACTE, DAMDFE, DANFSe e NFS-e legada) para pesquisa em OCR e Document AI. Cada amostra traz o XML de origem, o PDF, imagens limpas e degradadas (carimbo, assinatura, POS, inclinação, scanner) e anotações de texto com bounding box, campos e objetos especiais, em splits train/val/test.",
+    "category": "Pesquisa",
+    "tags": [
+      "OCR",
+      "Document AI",
+      "Dados sintéticos"
+    ],
+    "technologies": [
+      "Python",
+      "Jinja",
+      "fpdf2",
+      "Playwright",
+      "OCR",
+      "Document AI"
+    ],
+    "github": "https://github.com/lucasdocunha/Generate-Synthetic-Brazil-Documents",
+    "featured": true
+  },
+  {
     "id": "proj-1",
     "title": "Reconhecimento e Segmentação Visual de SKUs",
     "description": "Solução de Visão Computacional para detecção, recorte e classificação instantânea de produtos (SKUs) a partir de imagens capturadas por celulares no varejo. Incorporação de técnicas de Metric Learning e arquiteturas YOLO, automatizando a auditoria e aumentando em cerca de 40% a eficiência operacional.",

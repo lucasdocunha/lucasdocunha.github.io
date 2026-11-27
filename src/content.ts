@@ -5,9 +5,11 @@ export type Lang = 'pt' | 'en';
 export const links = {
   email: 'lucas.ocunha@hotmail.com',
   linkedin: 'https://www.linkedin.com/in/lucasdoc/',
+  lupont: 'https://lupont.com.br/',
   github: 'https://github.com/lucasdocunha',
   lattes: 'http://lattes.cnpq.br/8290492930803559',
   cv: `${import.meta.env.BASE_URL}cv/resume.pdf`,
+  photo: `${import.meta.env.BASE_URL}lucas.jpg`,
 };
 
 export interface FocusArea {
@@ -45,13 +47,33 @@ export interface Role {
 }
 
 const pt = {
-  nav: { focus: 'Áreas', claude: 'Harness', research: 'Pesquisa', path: 'Trajetória', contact: 'Contato', cv: 'CV' },
+  nav: { experience: 'Experiência', projects: 'Projetos', papers: 'Pesquisa', contact: 'Contato', cv: 'CV' },
+  experience: {
+    eyebrow: '01 · Experiência',
+    title: 'Por onde passei',
+    intro: 'Da pesquisa para a indústria, sempre em cima de problemas com dados reais.',
+  },
+  projects: {
+    eyebrow: '03 · Projetos',
+    title: 'Coisas que construí',
+    intro: 'Organizados por categoria. Os destaques aparecem primeiro.',
+    all: 'Todos', prev: 'Anterior', next: 'Próximo', tech: 'Tecnologias', code: 'Código', featured: 'Destaque',
+  },
+  papers: {
+    eyebrow: '02 · Pesquisa',
+    title: 'O que tenho pesquisado',
+    intro: 'Artigos publicados, trabalhos em andamento e competições.',
+    published: 'Publicados', ongoing: 'Em andamento', interests: 'Temas que pesquiso',
+  },
   hero: {
-    kicker: 'Machine Learning Engineer · Pesquisador em IA',
+    kicker: 'Pesquisa e código :)',
     name: 'Lucas Cunha',
-    headline: ['Pesquiso e construo', 'sistemas de IA', 'do modelo ao produto.'],
-    sub: 'ML Engineer na Datakie e mestrando no PPGIA/PUCPR. Visão computacional, modelos multimodais e agentes — com Claude Code para transformar ideias em POCs em horas.',
-    ctaPrimary: 'Ver minhas áreas',
+    headline: ['Oi, prazer,', 'eu sou o Lucas :)'],
+    sub: 'ML Engineer na Datakie. Pesquisador em Visão Computacional na PUCPR (mestrado no PPGIA), focado em Deep Learning para o mundo real: documentos fiscais, poucos dados e imagens degradadas.',
+    freelance: 'Freelancer na',
+    ctaPrimary: 'Ver minha pesquisa',
+    photoAlt: 'Foto de Lucas Cunha',
+    chips: ['Curitiba, BR', 'PUCPR · PPGIA'],
     ctaSecondary: 'Baixar CV',
     stats: [
       { value: '2', label: 'artigos em 2026' },
@@ -189,24 +211,44 @@ const pt = {
     education: 'Ciência da Computação (PUCPR, 2023 — dez/2026) · Mestrado em Informática (PPGIA/PUCPR, 2026 —)',
   },
   contact: {
-    eyebrow: '05 · Contato',
-    title: 'Vamos construir algo?',
-    text: 'Aberto a conversas sobre pesquisa, ML aplicado e sistemas com agentes.',
+    eyebrow: '04 · Contato',
+    title: 'Bora conversar?',
+    text: 'Quer trocar ideia sobre pesquisa, ML aplicado ou agentes? Me chama :)',
     copy: 'Copiar e-mail', copied: 'Copiado!',
   },
-  footer: 'Feito com React, Framer Motion e Claude Code.',
+  footer: 'Feito com React, Framer Motion e Claude Code :)',
 };
 
 type Content = typeof pt;
 
 const en: Content = {
-  nav: { focus: 'Areas', claude: 'Harness', research: 'Research', path: 'Path', contact: 'Contact', cv: 'CV' },
+  nav: { experience: 'Experience', projects: 'Projects', papers: 'Research', contact: 'Contact', cv: 'CV' },
+  experience: {
+    eyebrow: '01 · Experience',
+    title: "Where I've been",
+    intro: 'From research into industry, always working on problems with real data.',
+  },
+  projects: {
+    eyebrow: '03 · Projects',
+    title: 'Things I built',
+    intro: 'Grouped by category. Featured projects come first.',
+    all: 'All', prev: 'Previous', next: 'Next', tech: 'Technologies', code: 'Code', featured: 'Featured',
+  },
+  papers: {
+    eyebrow: '02 · Research',
+    title: 'What I have been researching',
+    intro: 'Published papers, ongoing work and competitions.',
+    published: 'Published', ongoing: 'Ongoing', interests: 'Topics I research',
+  },
   hero: {
-    kicker: 'Machine Learning Engineer · AI Researcher',
+    kicker: 'Research and code :)',
     name: 'Lucas Cunha',
-    headline: ['I research and build', 'AI systems', 'from model to product.'],
-    sub: 'ML Engineer at Datakie and MSc student at PPGIA/PUCPR. Computer vision, multimodal models and agents — using Claude Code to turn ideas into POCs in hours.',
-    ctaPrimary: 'See my areas',
+    headline: ['Hi, nice to meet you,', "I'm Lucas :)"],
+    sub: 'ML Engineer at Datakie. Computer Vision researcher at PUCPR (MSc at PPGIA), focused on Deep Learning for the real world: tax documents, little data and degraded images.',
+    freelance: 'Freelancer at',
+    ctaPrimary: 'See my research',
+    photoAlt: 'Photo of Lucas Cunha',
+    chips: ['Curitiba, BR', 'PUCPR · PPGIA'],
     ctaSecondary: 'Download CV',
     stats: [
       { value: '2', label: 'papers in 2026' },
@@ -310,12 +352,12 @@ const en: Content = {
     education: 'BSc Computer Science (PUCPR, 2023 — Dec 2026) · MSc Informatics (PPGIA/PUCPR, 2026 —)',
   },
   contact: {
-    eyebrow: '05 · Contact',
-    title: "Let's build something?",
-    text: 'Open to conversations about research, applied ML and agentic systems.',
+    eyebrow: '04 · Contact',
+    title: 'Wanna chat?',
+    text: 'Want to swap ideas on research, applied ML or agents? Say hi :)',
     copy: 'Copy email', copied: 'Copied!',
   },
-  footer: 'Built with React, Framer Motion and Claude Code.',
+  footer: 'Built with React, Framer Motion and Claude Code :)',
 };
 
 export const content: Record<Lang, Content> = { pt, en };

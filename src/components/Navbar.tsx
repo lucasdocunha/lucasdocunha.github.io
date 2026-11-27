@@ -4,7 +4,7 @@ import { Download } from 'lucide-react';
 import { useLang } from '@/lib/lang';
 import { links } from '@/content';
 
-const IDS = ['focus', 'claude', 'research', 'path', 'contact'] as const;
+const IDS = ['experience', 'papers', 'projects', 'contact'] as const;
 
 export default function Navbar() {
   const { c, lang, toggle } = useLang();
@@ -27,10 +27,10 @@ export default function Navbar() {
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${scrolled ? 'bg-ink-950/70 backdrop-blur-xl border-b border-ink-800/80' : ''}`}>
-      <motion.div className="absolute left-0 top-0 h-[2px] w-full origin-left bg-gradient-to-r from-ember-500 via-amber-400 to-lilac-400" style={{ scaleX: progress }} />
+      <motion.div className="absolute left-0 top-0 h-[2px] w-full origin-left bg-gradient-to-r from-accent-500 via-amber-400 to-azure-400" style={{ scaleX: progress }} />
       <nav className="wrap flex h-16 items-center justify-between">
         <a href="#top" className="font-display text-lg font-semibold text-ink-100 tracking-tight">
-          lucas<span className="text-ember-500">.</span>cunha
+          lucas<span className="text-accent-500">.</span>cunha
         </a>
         <ul className="hidden md:flex items-center gap-1 rounded-full border border-ink-800 bg-ink-900/60 p-1">
           {IDS.map((id) => (
@@ -45,12 +45,12 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <button onClick={toggle} className="rounded-full border border-ink-700 px-3 py-1.5 font-mono text-xs text-ink-300 hover:border-ember-400/60 hover:text-white transition-colors" aria-label="Trocar idioma / switch language">
-            <span className={lang === 'pt' ? 'text-ember-400' : ''}>PT</span>
+          <button onClick={toggle} className="rounded-full border border-ink-700 px-3 py-1.5 font-mono text-xs text-ink-300 hover:border-accent-400/60 hover:text-ink-100 transition-colors" aria-label="Trocar idioma / switch language">
+            <span className={lang === 'pt' ? 'text-accent-400' : ''}>PT</span>
             <span className="mx-1 text-ink-600">/</span>
-            <span className={lang === 'en' ? 'text-ember-400' : ''}>EN</span>
+            <span className={lang === 'en' ? 'text-accent-400' : ''}>EN</span>
           </button>
-          <a href={links.cv} target="_blank" rel="noreferrer" className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink-100 px-3.5 py-1.5 text-xs font-medium text-ink-950 hover:bg-white transition-colors">
+          <a href={links.cv} target="_blank" rel="noreferrer" className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink-100 px-3.5 py-1.5 text-xs font-medium text-ink-950 hover:bg-ink-300 transition-colors">
             <Download size={13} /> {c.nav.cv}
           </a>
         </div>

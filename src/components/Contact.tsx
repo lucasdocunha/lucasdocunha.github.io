@@ -26,8 +26,8 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative overflow-hidden py-32 md:py-44">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_at_bottom,rgba(255,107,61,0.16),transparent_65%)]" />
+    <section id="contact" className="relative overflow-hidden py-20 md:py-28">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_at_bottom,rgba(34,211,160,0.16),transparent_65%)]" />
       <div className="wrap relative text-center">
         <Reveal>
           <p className="eyebrow">{k.eyebrow}</p>
@@ -61,7 +61,7 @@ export default function Contact() {
             {socials.map(({ href, label, Icon }) => (
               <Magnetic key={label} strength={0.5}>
                 <a href={href} target="_blank" rel="noreferrer" aria-label={label}
-                  className="grid h-12 w-12 place-items-center rounded-full border border-ink-700 text-ink-300 transition-colors hover:border-ember-400/60 hover:text-ember-300">
+                  className="grid h-12 w-12 place-items-center rounded-full border border-ink-700 text-ink-300 transition-colors hover:border-accent-400/60 hover:text-accent-300">
                   <Icon size={18} />
                 </a>
               </Magnetic>
