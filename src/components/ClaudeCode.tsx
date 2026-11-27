@@ -72,30 +72,30 @@ function useSession(script: TermLine[], active: boolean, reduced: boolean) {
 function Line({ line, agentState, spin, typingChars }: { line: TermLine; agentState?: AgentState; spin: string; typingChars?: number }) {
   switch (line.kind) {
     case 'prompt':
-      return <div><span className="text-ember-400">~/poc</span> <span className="text-ink-400">$</span> <span className="text-ink-100">{line.text}</span></div>;
+      return <div><span className="text-accent-400">~/poc</span> <span className="text-ink-400">$</span> <span className="text-ink-100">{line.text}</span></div>;
     case 'user': {
       const text = typingChars !== undefined ? line.text.slice(0, typingChars) : line.text;
       return (
         <div className="my-2 rounded-md border border-ink-700 bg-ink-850/80 px-3 py-2 text-ink-100">
-          <span className="text-lilac-400">&gt;</span> {text}
-          {typingChars !== undefined && <span className="ml-0.5 inline-block h-[1.05em] w-[7px] translate-y-[2px] animate-blink bg-ember-400" />}
+          <span className="text-azure-400">&gt;</span> {text}
+          {typingChars !== undefined && <span className="ml-0.5 inline-block h-[1.05em] w-[7px] translate-y-[2px] animate-blink bg-accent-400" />}
         </div>
       );
     }
     case 'plan':
-      return <div className="text-ink-100"><span className="text-ember-400">●</span> {line.text}</div>;
+      return <div className="text-ink-100"><span className="text-accent-400">●</span> {line.text}</div>;
     case 'agent':
       return (
         <div className="pl-3 text-ink-300">
           <span className="text-ink-600">⎿ </span>
-          <span className={agentState === 'done' ? 'text-amber-400' : 'text-lilac-400'}>{agentState === 'done' ? '✓' : spin}</span>{' '}
+          <span className={agentState === 'done' ? 'text-amber-400' : 'text-azure-400'}>{agentState === 'done' ? '✓' : spin}</span>{' '}
           <span className={agentState === 'done' ? 'text-ink-400' : ''}>{line.text}</span>
         </div>
       );
     case 'done':
       return <div className="text-ink-300"><span className="text-amber-400">✓</span> {line.text}</div>;
     case 'final':
-      return <div className="mt-2 font-semibold"><span className="text-ember-400">★</span> <span className="text-gradient">{line.text}</span></div>;
+      return <div className="mt-2 font-semibold"><span className="text-accent-400">★</span> <span className="text-gradient">{line.text}</span></div>;
     default:
       return <div className="h-3" />;
   }
@@ -113,12 +113,12 @@ function Graph({ agents, phase, labels }: { agents: AgentState[]; phase: string;
     <svg viewBox="0 0 400 260" className="h-full w-full" role="img" aria-label="Orquestração de subagentes">
       <defs>
         <radialGradient id="og" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ff6b3d" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#ff6b3d" stopOpacity="0" />
+          <stop offset="0%" stopColor="#22d3a0" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#22d3a0" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ff8a5c" />
-          <stop offset="100%" stopColor="#a995ff" />
+          <stop offset="0%" stopColor="#3ddca8" />
+          <stop offset="100%" stopColor="#5cb8ff" />
         </linearGradient>
       </defs>
 
@@ -137,12 +137,12 @@ function Graph({ agents, phase, labels }: { agents: AgentState[]; phase: string;
               />
             )}
             {st === 'running' && (
-              <circle r="3" fill="#ffc15e">
+              <circle r="3" fill="#ffd166">
                 <animateMotion dur={`${1.1 + i * 0.15}s`} repeatCount="indefinite" path={edge(x)} />
               </circle>
             )}
             {st === 'done' && phase !== 'done' && (
-              <circle r="2.5" fill="#a995ff">
+              <circle r="2.5" fill="#5cb8ff">
                 <animateMotion dur="1.4s" repeatCount="1" fill="freeze" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path={edge(x)} />
               </circle>
             )}
@@ -152,13 +152,13 @@ function Graph({ agents, phase, labels }: { agents: AgentState[]; phase: string;
 
       {/* orquestrador */}
       <motion.circle cx="200" cy={OY} r="46" fill="url(#og)" animate={{ opacity: phase === 'idle' ? 0.15 : [0.4, 0.9, 0.4] }} transition={{ duration: 1.8, repeat: Infinity }} />
-      <circle cx="200" cy={OY} r="22" fill="#12121a" stroke={phase === 'done' ? '#ffc15e' : '#ff6b3d'} strokeWidth="1.6" />
+      <circle cx="200" cy={OY} r="22" fill="#12121a" stroke={phase === 'done' ? '#ffd166' : '#22d3a0'} strokeWidth="1.6" />
       {phase === 'planning' || phase === 'working' ? (
         <g style={{ transformOrigin: `200px ${OY}px` }} className="animate-spin-slow">
-          <circle cx="200" cy={OY} r="29" fill="none" stroke="#ff8a5c" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="3 7" />
+          <circle cx="200" cy={OY} r="29" fill="none" stroke="#3ddca8" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="3 7" />
         </g>
       ) : null}
-      <text x="200" y={OY + 4.5} textAnchor="middle" className="fill-ember-400 font-mono" fontSize="13">{phase === 'done' ? '✓' : '✳'}</text>
+      <text x="200" y={OY + 4.5} textAnchor="middle" className="fill-accent-400 font-mono" fontSize="13">{phase === 'done' ? '✓' : '✳'}</text>
       <text x="200" y={OY - 32} textAnchor="middle" className="fill-ink-300 font-mono" fontSize="10">{labels.orchestrator}</text>
 
       {/* subagentes */}
@@ -168,19 +168,19 @@ function Graph({ agents, phase, labels }: { agents: AgentState[]; phase: string;
           <g key={`n${i}`}>
             <motion.rect
               x={x - 34} y={AY - 20} width="68" height="40" rx="10"
-              fill={st === 'done' ? 'rgba(255,193,94,0.08)' : '#12121a'}
-              animate={{ stroke: st === 'idle' ? '#30303f' : st === 'running' ? '#a995ff' : '#ffc15e' }}
+              fill={st === 'done' ? 'rgba(255,209,102,0.08)' : '#12121a'}
+              animate={{ stroke: st === 'idle' ? '#30303f' : st === 'running' ? '#5cb8ff' : '#ffd166' }}
               strokeWidth="1.4"
             />
             {st === 'running' && (
-              <motion.rect x={x - 34} y={AY - 20} width="68" height="40" rx="10" fill="none" stroke="#a995ff"
+              <motion.rect x={x - 34} y={AY - 20} width="68" height="40" rx="10" fill="none" stroke="#5cb8ff"
                 initial={{ opacity: 0.6, scale: 1 }} animate={{ opacity: 0, scale: 1.25 }} transition={{ duration: 1.2, repeat: Infinity }}
                 style={{ transformOrigin: `${x}px ${AY}px` }} />
             )}
             <text x={x} y={AY + 4} textAnchor="middle" fontSize="10" className={`font-mono ${st === 'idle' ? 'fill-ink-400' : 'fill-ink-100'}`}>
               {labels.agents[i]}
             </text>
-            <text x={x} y={AY + 38} textAnchor="middle" fontSize="9" className={`font-mono ${st === 'done' ? 'fill-amber-400' : st === 'running' ? 'fill-lilac-400' : 'fill-ink-600'}`}>
+            <text x={x} y={AY + 38} textAnchor="middle" fontSize="9" className={`font-mono ${st === 'done' ? 'fill-amber-400' : st === 'running' ? 'fill-azure-400' : 'fill-ink-600'}`}>
               {st === 'done' ? 'done' : st === 'running' ? 'running' : 'idle'}
             </text>
           </g>
@@ -201,8 +201,8 @@ export default function ClaudeCode() {
   const bodyRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="claude" className="relative py-28 md:py-36 overflow-hidden">
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-ember-500/[0.06] blur-[120px]" />
+    <section id="claude" className="relative py-20 md:py-24 overflow-hidden">
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-accent-500/[0.06] blur-[120px]" />
       <div className="wrap relative">
         <Reveal>
           <p className="eyebrow">{k.eyebrow}</p>
@@ -213,7 +213,7 @@ export default function ClaudeCode() {
         <div ref={ref} className="mt-14 grid gap-4 lg:grid-cols-12">
           {/* terminal */}
           <Reveal className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-ink-700 bg-ink-900/90 shadow-[0_30px_80px_-30px_rgba(255,107,61,0.25)]">
+            <div className="overflow-hidden rounded-2xl border border-ink-700 bg-ink-900/90 shadow-[0_30px_80px_-30px_rgba(34,211,160,0.25)]">
               <div className="flex items-center gap-2 border-b border-ink-800 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
@@ -234,7 +234,7 @@ export default function ClaudeCode() {
                     </motion.div>
                   ))}
                 </AnimatePresence>
-                {shown === 0 && typing < 0 && <span className="inline-block h-[1.05em] w-[7px] animate-blink bg-ember-400" />}
+                {shown === 0 && typing < 0 && <span className="inline-block h-[1.05em] w-[7px] animate-blink bg-accent-400" />}
               </div>
             </div>
           </Reveal>
@@ -244,7 +244,7 @@ export default function ClaudeCode() {
             <div className="flex h-full min-h-[340px] flex-col rounded-2xl border border-ink-800 bg-ink-900/60 p-5">
               <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-ink-400">
                 <span>subagents</span>
-                <span className={phase === 'done' ? 'text-amber-400' : phase === 'idle' ? '' : 'text-lilac-400'}>
+                <span className={phase === 'done' ? 'text-amber-400' : phase === 'idle' ? '' : 'text-azure-400'}>
                   {agents.filter((a) => a === 'done').length}/4
                 </span>
               </div>
@@ -259,7 +259,7 @@ export default function ClaudeCode() {
             return (
               <Reveal key={p.title} delay={i * 0.08}>
                 <div onMouseMove={spotlightMove} className="spotlight group h-full rounded-2xl border border-ink-800 bg-ink-900/60 p-5">
-                  <Icon size={18} className="text-ember-400 transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-12" />
+                  <Icon size={18} className="text-accent-400 transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-12" />
                   <h3 className="mt-4 font-display text-base font-semibold text-ink-100">{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-400">{p.text}</p>
                 </div>

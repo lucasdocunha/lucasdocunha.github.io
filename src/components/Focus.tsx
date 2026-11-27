@@ -18,10 +18,10 @@ function Card({ area, i, lang }: { area: FocusArea; i: number; lang: string }) {
       className={`spotlight group rounded-2xl ${area.wide ? 'lg:col-span-2' : ''} border border-ink-800 bg-ink-900/60 p-6 md:p-7 [transform-style:preserve-3d]`}
     >
       <div className="flex items-start justify-between">
-        <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-ember-400 transition-all duration-500 group-hover:border-ember-500/50 group-hover:bg-ember-500/10 group-hover:rotate-[-6deg] group-hover:scale-110">
+        <span className="grid h-11 w-11 place-items-center rounded-xl border border-ink-700 bg-ink-850 text-accent-400 transition-all duration-500 group-hover:border-accent-500/50 group-hover:bg-accent-500/10 group-hover:rotate-[-6deg] group-hover:scale-110">
           <Icon size={20} strokeWidth={1.7} />
         </span>
-        <span className="font-mono text-xs text-ink-600 transition-colors group-hover:text-ember-400">0{i + 1}</span>
+        <span className="font-mono text-xs text-ink-600 transition-colors group-hover:text-accent-400">0{i + 1}</span>
       </div>
       <h3 className="mt-6 font-display text-xl font-semibold text-ink-100">{area.title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-ink-400">{area.blurb}</p>
@@ -47,7 +47,7 @@ function Marquee({ items, reverse = false }: { items: string[]; reverse?: boolea
     <div className="mask-fade-x overflow-hidden">
       <div className={`flex w-max gap-3 ${reverse ? 'animate-marquee-rev' : 'animate-marquee'} hover:[animation-play-state:paused]`}>
         {doubled.map((t, i) => (
-          <span key={i} className="whitespace-nowrap rounded-full border border-ink-800 px-4 py-2 font-mono text-xs text-ink-400 transition-colors hover:border-ember-500/50 hover:text-ember-300">
+          <span key={i} className="whitespace-nowrap rounded-full border border-ink-800 px-4 py-2 font-mono text-xs text-ink-400 transition-colors hover:border-accent-500/50 hover:text-accent-300">
             {t}
           </span>
         ))}
@@ -61,7 +61,7 @@ export default function Focus() {
   const f = c.focus;
   const half = Math.ceil(f.marquee.length / 2);
   return (
-    <section id="focus" className="relative py-28 md:py-36">
+    <section id="focus" className="relative py-20 md:py-24">
       <div className="wrap">
         <Reveal>
           <p className="eyebrow">{f.eyebrow}</p>

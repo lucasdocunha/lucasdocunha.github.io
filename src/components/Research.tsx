@@ -7,7 +7,7 @@ export default function Research() {
   const { c } = useLang();
   const r = c.research;
   return (
-    <section id="research" className="relative py-28 md:py-36">
+    <section id="research" className="relative py-20 md:py-24">
       <div className="wrap">
         <Reveal>
           <p className="eyebrow">{r.eyebrow}</p>
@@ -27,14 +27,14 @@ export default function Research() {
               className="spotlight group grid gap-4 rounded-none px-2 py-8 md:grid-cols-12 md:gap-8 md:px-4"
             >
               <div className="md:col-span-3">
-                <div className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink-100 transition-colors duration-500 group-hover:text-ember-400">
+                <div className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink-100 transition-colors duration-500 group-hover:text-accent-400">
                   {p.venue}
                 </div>
                 <div className="mt-1 flex items-center gap-2 font-mono text-xs text-ink-400">
                   {p.year}
                   {p.status && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-lilac-400/30 bg-lilac-500/10 px-2 py-0.5 text-lilac-300">
-                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lilac-400" />{p.status}
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-azure-400/30 bg-azure-500/10 px-2 py-0.5 text-azure-300">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-azure-400" />{p.status}
                     </span>
                   )}
                 </div>
@@ -45,12 +45,12 @@ export default function Research() {
               </div>
               <div className="flex items-start gap-2 md:col-span-2 md:justify-end">
                 {p.link && (
-                  <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-ink-700 px-3 py-1.5 text-xs text-ink-300 transition-colors hover:border-ember-400/60 hover:text-white">
+                  <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-ink-700 px-3 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
                     {p.linkLabel ?? r.paper} <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}
                 {p.code && (
-                  <a href={p.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-ink-700 px-3 py-1.5 text-xs text-ink-300 transition-colors hover:border-ember-400/60 hover:text-white">
+                  <a href={p.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-ink-700 px-3 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
                     <Github size={13} /> {r.code}
                   </a>
                 )}
