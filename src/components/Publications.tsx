@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { Reveal, WordReveal, spotlightMove } from '@/lib/motion';
+import SwipeRow from '@/components/SwipeRow';
 import { useLang } from '@/lib/lang';
 import type { Paper } from '@/content';
 
@@ -12,7 +13,7 @@ export default function Publications() {
   const ongoing = r.papers.filter((p) => p.status);
 
   return (
-    <section id="papers" className="relative py-20 md:py-24">
+    <section id="papers" className="relative py-14 md:py-24">
       <div className="wrap">
         <Reveal>
           <p className="eyebrow">{s.eyebrow}</p>
@@ -21,21 +22,21 @@ export default function Publications() {
         </Reveal>
 
         {/* Publicados: cards grandes lado a lado */}
-        <div className="mt-14">
+        <div className="mt-9 md:mt-14">
           <p className="mb-5 font-mono text-xs uppercase tracking-wider text-accent-400">{s.published}</p>
           <div className="grid gap-5 md:grid-cols-2">
             {published.map((p, i) => (
               <motion.article
-                key={p.title}
+                key={i}
                 onMouseMove={spotlightMove}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="spotlight group flex flex-col rounded-2xl border border-ink-800 bg-ink-900/70 p-7 transition-colors duration-500 hover:border-accent-500/40"
+                className="spotlight group flex flex-col rounded-2xl border border-ink-800 bg-ink-900/70 p-6 md:p-7 transition-colors duration-500 hover:border-accent-500/40"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="font-display text-4xl font-semibold tracking-tight text-ink-100 transition-colors duration-500 group-hover:text-accent-400">
+                  <span className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink-100 transition-colors duration-500 group-hover:text-accent-400">
                     {p.venue}
                   </span>
                   <span className="font-mono text-xs text-ink-400">{p.year}</span>
@@ -48,18 +49,18 @@ export default function Publications() {
           </div>
         </div>
 
-        {/* Em andamento: carrossel */}
-        <div className="mt-20">
+        {/* Em andamento: desliza no celular, grid no desktop */}
+        <div className="mt-12 md:mt-20">
           <p className="mb-5 font-mono text-xs uppercase tracking-wider text-azure-300">{s.ongoing}</p>
-          <div className="grid gap-5 md:grid-cols-3">
+          <SwipeRow label={s.ongoing} className="md:grid-cols-3">
             {ongoing.map((p, i) => (
               <motion.article
-                key={p.title}
+                key={i}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
+                viewport={{ once: true, margin: '-60px 0px' }}
                 transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col rounded-2xl border border-ink-800 bg-ink-900/70 p-6 transition-colors duration-500 hover:border-azure-400/40"
+                className="flex h-full flex-col rounded-2xl border border-ink-800 bg-ink-900/70 p-6 transition-colors duration-500 hover:border-azure-400/40"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-2xl font-semibold tracking-tight text-ink-100">{p.venue}</span>
@@ -75,11 +76,11 @@ export default function Publications() {
                 <PaperLinks p={p} paperLabel={r.paper} codeLabel={r.code} />
               </motion.article>
             ))}
-          </div>
+          </SwipeRow>
         </div>
 
         {/* Temas */}
-        <div className="mt-20">
+        <div className="mt-12 md:mt-20">
           <p className="mb-5 font-mono text-xs uppercase tracking-wider text-ink-400">{s.interests}</p>
           <div className="flex flex-wrap gap-2">
             {c.focus.areas.map((a, i) => (
@@ -104,14 +105,14 @@ export default function Publications() {
 function PaperLinks({ p, paperLabel, codeLabel }: { p: Paper; paperLabel: string; codeLabel: string }) {
   if (!p.link && !p.code) return null;
   return (
-    <div className="mt-6 flex flex-wrap gap-2">
+    <div className="mt-auto flex flex-wrap gap-2 pt-5">
       {p.link && (
-        <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-ink-700 px-3 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
+        <a href={p.link} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-4 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
           {p.linkLabel ?? paperLabel} <ArrowUpRight size={13} />
         </a>
       )}
       {p.code && (
-        <a href={p.code} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full border border-ink-700 px-3 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
+        <a href={p.code} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-4 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
           <Github size={13} /> {codeLabel}
         </a>
       )}

@@ -21,7 +21,7 @@
 }
 
 @layer components {
-  .wrap { @apply max-w-6xl mx-auto px-6 md:px-10; }
+  .wrap { @apply max-w-6xl mx-auto px-5 md:px-10; }
 
   .eyebrow { @apply font-mono text-xs tracking-[0.2em] uppercase text-accent-400; }
 
@@ -33,9 +33,9 @@
   }
 
   .btn {
-    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300;
+    @apply inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300;
   }
-  .btn-primary { @apply btn bg-accent-500 text-ink-100 hover:bg-accent-400 hover:text-ink-100 hover:shadow-[0_0_40px_-8px] hover:shadow-accent-500; }
+  .btn-primary { @apply btn bg-accent-500 text-ink-100 hover:bg-accent-400 hover:text-ink-100; }
   .btn-ghost { @apply btn border border-ink-600 text-ink-100 hover:border-accent-400/60 hover:text-ink-100; }
 
   .text-gradient {
@@ -81,8 +81,10 @@
   pointer-events: none;
   z-index: -1;
 }
-.spotlight:hover::before,
-.spotlight:hover::after { opacity: 1; }
+@media (hover: hover) {
+  .spotlight:hover::before,
+  .spotlight:hover::after { opacity: 1; }
+}
 
 /* Ruído sutil sobre tudo */
 .grain {
@@ -99,6 +101,98 @@
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Alvo de toque confortável no celular */
+@media (pointer: coarse) {
+  .btn, .btn-primary, .btn-ghost { min-height: 44px; }
+  .tap { min-height: 40px; }
+}
+
+/* ---- Transições (inspiradas em transitions.dev) ---- */
+:root { --smooth: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Menu: abre a partir do botão; fecha mais rápido do que abre */
+.t-menu {
+  transform-origin: top right;
+  transform: scale(0.97);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 150ms var(--smooth), opacity 150ms var(--smooth), visibility 0s 150ms;
+}
+.t-menu[data-open='true'] {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition: transform 250ms var(--smooth), opacity 250ms var(--smooth);
+}
+
+/* Troca de ícone/texto: os estados ficam empilhados na mesma célula */
+.t-swap { display: inline-grid; place-items: center; }
+.t-swap > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  filter: blur(2px);
+  transition: opacity 250ms ease-in-out, filter 250ms ease-in-out, transform 250ms ease-in-out;
+}
+.t-swap > svg { transform: scale(0.25); }
+.t-swap > [data-on='true'] { opacity: 1; filter: none; transform: none; }
+
+/* Painel de detalhes: <dialog> nativo */
+.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid theme('colors.ink.800');
+  border-radius: 24px 24px 0 0;
+  background: theme('colors.ink.900');
+  color: inherit;
+  opacity: 0;
+  transform: translateY(100px);
+  transition: transform 350ms var(--smooth), opacity 250ms var(--smooth), display 350ms allow-discrete, overlay 350ms allow-discrete;
+}
+.sheet::backdrop {
+  background: rgba(16, 26, 14, 0.45);
+  opacity: 0;
+  transition: opacity 250ms var(--smooth), display 350ms allow-discrete, overlay 350ms allow-discrete;
+}
+.sheet[open], .sheet[open]::backdrop { opacity: 1; }
+.sheet[open] { transform: none; transition-duration: 400ms; }
+@starting-style {
+  .sheet[open] { opacity: 0; transform: translateY(100px); }
+  .sheet[open]::backdrop { opacity: 0; }
+}
+@media (min-width: 768px) {
+  .sheet { margin: auto; max-width: 620px; border-radius: 24px; transform: scale(0.96); transition-duration: 150ms; }
+  .sheet[open] { transform: none; transition-duration: 250ms; }
+  @starting-style { .sheet[open] { transform: scale(0.96); } }
+}
+@media (max-width: 767px) {
+  html:has(dialog[open]) { overflow: hidden; }
+
+  /* Cards fora do centro recuam enquanto o dedo desliza */
+  @supports (animation-timeline: view(inline)) {
+    .swipe-item { animation: swipe-focus linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes swipe-focus {
+  0%, 100% { opacity: 0.4; transform: scale(0.93); }
+  35%, 65% { opacity: 1; transform: none; }
+}
+
+/* Troca de idioma: cross-fade da página */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--smooth);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .t-menu, .t-swap > *, .sheet, .sheet::backdrop { transition: none !important; }
+  .swipe-item { animation: none !important; }
   .animate-marquee, .animate-marquee-rev, .text-gradient, .animate-drift, .animate-drift-slow { animation: none !important; }
 }

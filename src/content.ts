@@ -47,7 +47,7 @@ export interface Role {
 }
 
 const pt = {
-  nav: { experience: 'Experiência', projects: 'Projetos', papers: 'Pesquisa', contact: 'Contato', cv: 'CV' },
+  nav: { experience: 'Experiência', projects: 'Projetos', papers: 'Pesquisa', contact: 'Contato', cv: 'CV', menu: 'Menu' },
   experience: {
     eyebrow: '01 · Experiência',
     title: 'Por onde passei',
@@ -57,7 +57,7 @@ const pt = {
     eyebrow: '03 · Projetos',
     title: 'Coisas que construí',
     intro: 'Organizados por categoria. Os destaques aparecem primeiro.',
-    all: 'Todos', prev: 'Anterior', next: 'Próximo', tech: 'Tecnologias', code: 'Código', featured: 'Destaque',
+    all: 'Todos', prev: 'Anterior', next: 'Próximo', tech: 'Tecnologias', code: 'Código', featured: 'Destaque', details: 'Detalhes', close: 'Fechar',
   },
   papers: {
     eyebrow: '02 · Pesquisa',
@@ -222,7 +222,7 @@ const pt = {
 type Content = typeof pt;
 
 const en: Content = {
-  nav: { experience: 'Experience', projects: 'Projects', papers: 'Research', contact: 'Contact', cv: 'CV' },
+  nav: { experience: 'Experience', projects: 'Projects', papers: 'Research', contact: 'Contact', cv: 'CV', menu: 'Menu' },
   experience: {
     eyebrow: '01 · Experience',
     title: "Where I've been",
@@ -232,7 +232,7 @@ const en: Content = {
     eyebrow: '03 · Projects',
     title: 'Things I built',
     intro: 'Grouped by category. Featured projects come first.',
-    all: 'All', prev: 'Previous', next: 'Next', tech: 'Technologies', code: 'Code', featured: 'Featured',
+    all: 'All', prev: 'Previous', next: 'Next', tech: 'Technologies', code: 'Code', featured: 'Featured', details: 'Details', close: 'Close',
   },
   papers: {
     eyebrow: '02 · Research',

@@ -1,8 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  // hover só onde existe mouse: no toque ele "gruda" depois do tap
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
+      transitionTimingFunction: { smooth: 'cubic-bezier(0.22, 1, 0.36, 1)' },
       colors: {
         // Tinta: fundo quase preto com leve tom azul-violeta
         // Tinta: escala neutra para fundo claro com leve tom sálvia (950 = fundo, 900 = cards, 100 = títulos)

@@ -13,8 +13,8 @@ export default function Experience() {
   const line = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
 
   return (
-    <section id="experience" className="relative py-20 md:py-24">
-      <div className="wrap grid gap-12 lg:grid-cols-12">
+    <section id="experience" className="relative py-14 md:py-24">
+      <div className="wrap grid gap-9 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow">{e.eyebrow}</p>
           <h2 className="h2 mt-4"><WordReveal text={e.title} /></h2>
@@ -27,7 +27,7 @@ export default function Experience() {
           <ol className="space-y-8">
             {p.roles.map((r, i) => (
               <motion.li
-                key={r.role + r.org}
+                key={i}
                 initial={{ opacity: 0, x: 24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
@@ -47,8 +47,8 @@ export default function Experience() {
             ))}
           </ol>
 
-          <p className="mt-10 flex items-start gap-2 text-sm leading-relaxed text-ink-400">
-            <GraduationCap size={16} className="mt-0.5 shrink-0 text-accent-400" />
+          <p className="relative mt-8 pl-10 text-sm leading-relaxed text-ink-400">
+            <span className="absolute -left-1 -top-0.5 bg-ink-950 py-1"><GraduationCap size={22} className="text-accent-400" /></span>
             {p.education}
           </p>
         </div>

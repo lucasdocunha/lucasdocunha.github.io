@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from 'react';
+import { useEffect, useState, type ReactNode, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 /** Aparece ao entrar na viewport. */
@@ -8,7 +8,7 @@ export function Reveal({ children, delay = 0, className = '', y = 24 }: { childr
       className={className}
       initial={{ opacity: 0, y, filter: 'blur(6px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, margin: '-80px 0px' }}
       transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
@@ -24,17 +24,22 @@ export function WordReveal({ text, className = '' }: { text: string; className?:
       {text.split(' ').map((w, i) => (
         <span key={i}>
           {i > 0 && ' '}
-          <span aria-hidden className="inline-block overflow-hidden align-top pb-1">
+          {/* quem é observado é a máscara: a palavra começa 100% cortada por ela e nunca "entraria" na viewport */}
           <motion.span
-            className="inline-block"
-            initial={reduced ? false : { y: '110%' }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.8, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            aria-hidden
+            className="inline-block overflow-hidden align-top pb-1"
+            initial={reduced ? false : 'hidden'}
+            whileInView="show"
+            viewport={{ once: true, margin: '-40px 0px' }}
           >
-            {w}
+            <motion.span
+              className="inline-block"
+              variants={{ hidden: { y: '110%' }, show: { y: 0 } }}
+              transition={{ duration: 0.8, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {w}
+            </motion.span>
           </motion.span>
-          </span>
         </span>
       ))}
     </span>
@@ -82,27 +87,4 @@ export function spotlightMove(e: MouseEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
   e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
   e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-}
-
-/** Botão/elemento "magnético" que puxa em direção ao cursor. */
-export function Magnetic({ children, strength = 0.35, className = '' }: { children: ReactNode; strength?: number; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const reduced = useReducedMotion();
-  return (
-    <motion.div
-      ref={ref}
-      className={`inline-block ${className}`}
-      onMouseMove={(e) => {
-        if (reduced || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        setPos({ x: (e.clientX - r.left - r.width / 2) * strength, y: (e.clientY - r.top - r.height / 2) * strength });
-      }}
-      onMouseLeave={() => setPos({ x: 0, y: 0 })}
-      animate={pos}
-      transition={{ type: 'spring', stiffness: 200, damping: 15, mass: 0.4 }}
-    >
-      {children}
-    </motion.div>
-  );
 }

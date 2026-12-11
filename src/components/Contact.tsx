@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Linkedin, Github, Copy, Check, Download, GraduationCap } from 'lucide-react';
-import { Reveal, Magnetic } from '@/lib/motion';
+import { Reveal } from '@/lib/motion';
 import { useLang } from '@/lib/lang';
 import { links } from '@/content';
 
@@ -26,7 +26,7 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="relative overflow-hidden py-20 md:py-28">
+    <section id="contact" className="relative overflow-hidden py-16 md:py-28">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[420px] bg-[radial-gradient(ellipse_at_bottom,rgba(34,211,160,0.16),transparent_65%)]" />
       <div className="wrap relative text-center">
         <Reveal>
@@ -50,21 +50,24 @@ export default function Contact() {
 
         <Reveal delay={0.15} className="mt-10 flex flex-col items-center gap-6">
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Magnetic strength={0.25}>
-              <a href={`mailto:${links.email}`} className="btn-primary text-base px-6 py-3"><Mail size={17} /> {links.email}</a>
-            </Magnetic>
+            <a href={`mailto:${links.email}`} className="btn-primary text-base px-5 py-3 sm:px-6"><Mail size={17} /> {links.email}</a>
             <button onClick={copy} className="btn-ghost" aria-live="polite">
-              {copied ? <Check size={15} className="text-amber-400" /> : <Copy size={15} />} {copied ? k.copied : k.copy}
+              <span className="t-swap" aria-hidden>
+                <Copy size={15} data-on={!copied} />
+                <Check size={15} data-on={copied} className="text-amber-400" />
+              </span>
+              <span className="t-swap">
+                <span data-on={!copied} aria-hidden={copied}>{k.copy}</span>
+                <span data-on={copied} aria-hidden={!copied}>{k.copied}</span>
+              </span>
             </button>
           </div>
           <div className="flex gap-3">
             {socials.map(({ href, label, Icon }) => (
-              <Magnetic key={label} strength={0.5}>
-                <a href={href} target="_blank" rel="noreferrer" aria-label={label}
-                  className="grid h-12 w-12 place-items-center rounded-full border border-ink-700 text-ink-300 transition-colors hover:border-accent-400/60 hover:text-accent-300">
-                  <Icon size={18} />
-                </a>
-              </Magnetic>
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
+                className="grid h-12 w-12 place-items-center rounded-full border border-ink-700 text-ink-300 transition-colors hover:border-accent-400/60 hover:text-accent-300">
+                <Icon size={18} />
+              </a>
             ))}
           </div>
         </Reveal>

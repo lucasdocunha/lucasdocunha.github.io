@@ -46,7 +46,7 @@ export default function App() {
         <div className="grain" aria-hidden />
         <CursorGlow />
         <Navbar />
-        <main className="relative z-10">
+        <main className="relative z-10 overflow-x-clip">
           <Hero />
           <Experience />
           <Publications />
