@@ -17,9 +17,7 @@ export const sibgrapi2026: Citation = {
   doi = {10.1109/SIBGRAPI72550.2026.11799187}
 }`,
   links: [
-    { label: 'IEEE Xplore', href: 'https://doi.org/10.1109/SIBGRAPI72550.2026.11799187' },
-    { label: 'arXiv', href: 'https://arxiv.org/abs/2609.01511' },
-    { label: 'PDF', href: 'https://raysonlaroca.github.io/papers/cunha2026benchmarking.pdf' },
+    { label: 'DOI', href: 'https://doi.org/10.1109/SIBGRAPI72550.2026.11799187' },
     { label: 'Slides', href: 'https://raysonlaroca.github.io/presentations/cunha2026benchmarking.pdf' },
   ],
 };
@@ -36,8 +34,6 @@ export const smc2026: Citation = {
   doi = {10.1109/SMC63593.2026.11789069}
 }`,
   links: [
-    { label: 'IEEE Xplore', href: 'https://doi.org/10.1109/SMC63593.2026.11789069' },
-    { label: 'arXiv', href: 'https://arxiv.org/abs/2609.03258' },
-    { label: 'PDF', href: 'https://arxiv.org/pdf/2609.03258' },
+    { label: 'DOI', href: 'https://doi.org/10.1109/SMC63593.2026.11789069' },
   ],
 };
