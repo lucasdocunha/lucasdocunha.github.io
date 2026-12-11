@@ -70,7 +70,7 @@ const pt = {
     title: 'O que tenho pesquisado',
     intro: 'Artigos publicados, trabalhos em andamento e competições.',
     published: 'Publicados', ongoing: 'Em andamento', interests: 'Temas que pesquiso',
-    cite: 'Como citar', citation: 'Citação', copy: 'Copiar', copied: 'Copiado!',
+    cite: 'Como citar', copy: 'Copiar', copied: 'Copiado!',
   },
   hero: {
     kicker: 'Pesquisa e código :)',
@@ -246,7 +246,7 @@ const en: Content = {
     title: 'What I have been researching',
     intro: 'Published papers, ongoing work and competitions.',
     published: 'Published', ongoing: 'Ongoing', interests: 'Topics I research',
-    cite: 'How to cite', citation: 'Citation', copy: 'Copy', copied: 'Copied!',
+    cite: 'How to cite', copy: 'Copy', copied: 'Copied!',
   },
   hero: {
     kicker: 'Research and code :)',

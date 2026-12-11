@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { Reveal, WordReveal, spotlightMove } from '@/lib/motion';
-import Cite from '@/components/Cite';
+import CopyButton from '@/components/CopyButton';
 import SwipeRow from '@/components/SwipeRow';
 import { useLang } from '@/lib/lang';
 import type { Paper } from '@/content';
@@ -45,7 +45,18 @@ export default function Publications() {
                 <h3 className="mt-5 font-display text-lg font-medium leading-snug text-ink-100">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-400">{p.summary}</p>
                 <PaperLinks p={p} paperLabel={r.paper} codeLabel={r.code} />
-                {p.cite && <Cite cite={p.cite} />}
+                {p.cite && (
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-ink-800 pt-5">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-ink-400">{s.cite}</span>
+                    <CopyButton
+                      text={p.cite.bibtex}
+                      label={s.copy}
+                      copiedLabel={s.copied}
+                      size={13}
+                      className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-3.5 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100"
+                    />
+                  </div>
+                )}
               </motion.article>
             ))}
           </div>
