@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { Reveal, WordReveal, spotlightMove } from '@/lib/motion';
+import Cite from '@/components/Cite';
 import SwipeRow from '@/components/SwipeRow';
 import { useLang } from '@/lib/lang';
 import type { Paper } from '@/content';
@@ -33,7 +34,7 @@ export default function Publications() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="spotlight group flex flex-col rounded-2xl border border-ink-800 bg-ink-900/70 p-6 md:p-7 transition-colors duration-500 hover:border-accent-500/40"
+                className="spotlight group flex min-w-0 flex-col rounded-2xl border border-ink-800 bg-ink-900/70 p-6 md:p-7 transition-colors duration-500 hover:border-accent-500/40"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink-100 transition-colors duration-500 group-hover:text-accent-400">
@@ -44,6 +45,7 @@ export default function Publications() {
                 <h3 className="mt-5 font-display text-lg font-medium leading-snug text-ink-100">{p.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-400">{p.summary}</p>
                 <PaperLinks p={p} paperLabel={r.paper} codeLabel={r.code} />
+                {p.cite && <Cite cite={p.cite} />}
               </motion.article>
             ))}
           </div>
@@ -103,14 +105,15 @@ export default function Publications() {
 }
 
 function PaperLinks({ p, paperLabel, codeLabel }: { p: Paper; paperLabel: string; codeLabel: string }) {
-  if (!p.link && !p.code) return null;
+  const papers = p.cite?.links ?? (p.link ? [{ label: p.linkLabel ?? paperLabel, href: p.link }] : []);
+  if (!papers.length && !p.code) return null;
   return (
     <div className="mt-auto flex flex-wrap gap-2 pt-5">
-      {p.link && (
-        <a href={p.link} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-4 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
-          {p.linkLabel ?? paperLabel} <ArrowUpRight size={13} />
+      {papers.map(({ label, href }) => (
+        <a key={label} href={href} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-4 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
+          {label} <ArrowUpRight size={13} />
         </a>
-      )}
+      ))}
       {p.code && (
         <a href={p.code} target="_blank" rel="noreferrer" className="tap inline-flex items-center gap-1.5 rounded-full border border-ink-700 px-4 py-1.5 text-xs text-ink-300 transition-colors hover:border-accent-400/60 hover:text-ink-100">
           <Github size={13} /> {codeLabel}

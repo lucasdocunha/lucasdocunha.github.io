@@ -1,5 +1,7 @@
 // Todo o texto do site vive aqui (PT + EN). Edite à vontade.
 
+import { sibgrapi2026, smc2026, type Citation } from '@/data/citations';
+
 export type Lang = 'pt' | 'en';
 
 export const links = {
@@ -39,6 +41,7 @@ export interface Paper {
   linkLabel?: string;
   code?: string;
   status?: string;
+  cite?: Citation; // só os publicados
 }
 
 export interface Role {
@@ -67,6 +70,7 @@ const pt = {
     title: 'O que tenho pesquisado',
     intro: 'Artigos publicados, trabalhos em andamento e competições.',
     published: 'Publicados', ongoing: 'Em andamento', interests: 'Temas que pesquiso',
+    cite: 'Como citar', citation: 'Citação', copy: 'Copiar', copied: 'Copiado!',
   },
   hero: {
     kicker: 'Pesquisa e código :)',
@@ -174,13 +178,13 @@ const pt = {
         venue: 'SIBGRAPI', year: '2026',
         title: 'Benchmarking Spatial, Spectral, and Self-Supervised Cues for Face Forgery Detection under Realistic Degradation',
         summary: 'Desempenho em dados limpos não garante robustez: DINOv3 congelado com cabeça linear lidera sob compressão, redimensionamento e blur.',
-        link: 'https://arxiv.org/abs/2609.01511', code: 'https://github.com/lucasdocunha/FaceForgery-Benchmark',
+        cite: sibgrapi2026, code: 'https://github.com/lucasdocunha/FaceForgery-Benchmark',
       },
       {
         venue: 'IEEE SMC', year: '2026',
         title: 'An Ensemble-Based Self-Taught Learning Approach for Parking Space Classification Under Limited Data',
         summary: 'Comitê de autoencoders como extratores não supervisionados: 93–96% de acurácia cross-dataset com poucos rótulos.',
-        link: 'https://arxiv.org/abs/2609.03258', code: 'https://github.com/lucasdocunha/PKLot-Ensemble-STL',
+        cite: smc2026, code: 'https://github.com/lucasdocunha/PKLot-Ensemble-STL',
       },
       {
         venue: 'CEAP', year: '2026', status: 'Em andamento',
@@ -242,6 +246,7 @@ const en: Content = {
     title: 'What I have been researching',
     intro: 'Published papers, ongoing work and competitions.',
     published: 'Published', ongoing: 'Ongoing', interests: 'Topics I research',
+    cite: 'How to cite', citation: 'Citation', copy: 'Copy', copied: 'Copied!',
   },
   hero: {
     kicker: 'Research and code :)',
@@ -324,11 +329,11 @@ const en: Content = {
       { venue: 'SIBGRAPI', year: '2026',
         title: 'Benchmarking Spatial, Spectral, and Self-Supervised Cues for Face Forgery Detection under Realistic Degradation',
         summary: 'Clean-set accuracy does not imply robustness: a frozen DINOv3 with a linear head leads under compression, resizing and blur.',
-        link: 'https://arxiv.org/abs/2609.01511', code: 'https://github.com/lucasdocunha/FaceForgery-Benchmark' },
+        cite: sibgrapi2026, code: 'https://github.com/lucasdocunha/FaceForgery-Benchmark' },
       { venue: 'IEEE SMC', year: '2026',
         title: 'An Ensemble-Based Self-Taught Learning Approach for Parking Space Classification Under Limited Data',
         summary: 'An ensemble of autoencoders as unsupervised feature extractors: 93–96% cross-dataset accuracy with few labels.',
-        link: 'https://arxiv.org/abs/2609.03258', code: 'https://github.com/lucasdocunha/PKLot-Ensemble-STL' },
+        cite: smc2026, code: 'https://github.com/lucasdocunha/PKLot-Ensemble-STL' },
       { venue: 'CEAP', year: '2026', status: 'Ongoing',
         title: 'Master research: VLLMs for Brazilian tax documents',
         summary: 'Vision LLMs to understand and extract structured information from Brazilian tax documents.',

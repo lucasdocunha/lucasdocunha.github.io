@@ -1,23 +1,13 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Copy, Check, Download, GraduationCap } from 'lucide-react';
+import { Mail, Linkedin, Github, Download, GraduationCap } from 'lucide-react';
 import { Reveal } from '@/lib/motion';
+import CopyButton from '@/components/CopyButton';
 import { useLang } from '@/lib/lang';
 import { links } from '@/content';
 
 export default function Contact() {
   const { c, lang } = useLang();
   const k = c.contact;
-  const [copied, setCopied] = useState(false);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(links.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch { window.location.href = `mailto:${links.email}`; }
-  };
-
   const socials = [
     { href: links.linkedin, label: 'LinkedIn', Icon: Linkedin },
     { href: links.github, label: 'GitHub', Icon: Github },
@@ -51,16 +41,7 @@ export default function Contact() {
         <Reveal delay={0.15} className="mt-10 flex flex-col items-center gap-6">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a href={`mailto:${links.email}`} className="btn-primary text-base px-5 py-3 sm:px-6"><Mail size={17} /> {links.email}</a>
-            <button onClick={copy} className="btn-ghost" aria-live="polite">
-              <span className="t-swap" aria-hidden>
-                <Copy size={15} data-on={!copied} />
-                <Check size={15} data-on={copied} className="text-amber-400" />
-              </span>
-              <span className="t-swap">
-                <span data-on={!copied} aria-hidden={copied}>{k.copy}</span>
-                <span data-on={copied} aria-hidden={!copied}>{k.copied}</span>
-              </span>
-            </button>
+            <CopyButton text={links.email} label={k.copy} copiedLabel={k.copied} className="btn-ghost" onFail={() => { window.location.href = `mailto:${links.email}`; }} />
           </div>
           <div className="flex gap-3">
             {socials.map(({ href, label, Icon }) => (
