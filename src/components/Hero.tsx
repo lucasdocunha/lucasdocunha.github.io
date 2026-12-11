@@ -50,7 +50,7 @@ function Portrait({ alt, chips }: { alt: string; chips: string[] }) {
 }
 
 export default function Hero() {
-  const { c } = useLang();
+  const { c, lang } = useLang();
   const h = c.hero;
   const { scrollY } = useScroll();
   // no celular o hero ocupa a tela toda: o parallax empurraria o fim do texto para fora da seção
@@ -119,7 +119,7 @@ export default function Hero() {
             className="mt-7 flex flex-wrap lg:mt-9 items-center gap-3"
           >
             <a href="#papers" className="btn-primary">{h.ctaPrimary} <ArrowDown size={15} /></a>
-            <a href={links.cv} target="_blank" rel="noreferrer" className="btn-ghost"><Download size={15} /> {h.ctaSecondary}</a>
+            <a href={links.cv[lang]} target="_blank" rel="noreferrer" className="btn-ghost"><Download size={15} /> {h.ctaSecondary}</a>
           </motion.div>
 
           <motion.dl

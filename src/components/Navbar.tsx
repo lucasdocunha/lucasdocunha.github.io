@@ -61,7 +61,7 @@ export default function Navbar() {
             <span className="mx-1 text-ink-600">/</span>
             <span className={lang === 'en' ? 'text-accent-400' : ''}>EN</span>
           </button>
-          <a href={links.cv} target="_blank" rel="noreferrer" className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink-100 px-3.5 py-1.5 text-xs font-medium text-ink-950 hover:bg-ink-300 transition-colors">
+          <a href={links.cv[lang]} target="_blank" rel="noreferrer" className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-ink-100 px-3.5 py-1.5 text-xs font-medium text-ink-950 hover:bg-ink-300 transition-colors">
             <Download size={13} /> {c.nav.cv}
           </a>
           <button
@@ -89,7 +89,7 @@ export default function Navbar() {
               {c.nav[id]}
             </a>
           ))}
-          <a href={links.cv} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-ink-100 text-sm font-medium text-ink-950">
+          <a href={links.cv[lang]} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-ink-100 text-sm font-medium text-ink-950">
             <Download size={15} /> {c.hero.ctaSecondary}
           </a>
         </div>

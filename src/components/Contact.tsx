@@ -6,7 +6,7 @@ import { useLang } from '@/lib/lang';
 import { links } from '@/content';
 
 export default function Contact() {
-  const { c } = useLang();
+  const { c, lang } = useLang();
   const k = c.contact;
   const [copied, setCopied] = useState(false);
 
@@ -22,7 +22,7 @@ export default function Contact() {
     { href: links.linkedin, label: 'LinkedIn', Icon: Linkedin },
     { href: links.github, label: 'GitHub', Icon: Github },
     { href: links.lattes, label: 'Lattes', Icon: GraduationCap },
-    { href: links.cv, label: 'CV', Icon: Download },
+    { href: links.cv[lang], label: 'CV', Icon: Download },
   ];
 
   return (

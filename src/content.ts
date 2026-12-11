@@ -8,7 +8,10 @@ export const links = {
   lupont: 'https://lupont.com.br/',
   github: 'https://github.com/lucasdocunha',
   lattes: 'http://lattes.cnpq.br/8290492930803559',
-  cv: `${import.meta.env.BASE_URL}cv/resume.pdf`,
+  cv: {
+    pt: `${import.meta.env.BASE_URL}cv/resume.pdf`,
+    en: `${import.meta.env.BASE_URL}cv/resume-en.pdf`,
+  },
   photo: `${import.meta.env.BASE_URL}lucas.jpg`,
 };
 
